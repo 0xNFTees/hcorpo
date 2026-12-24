@@ -196,14 +196,19 @@ summary::-webkit-details-marker{display:none}
 summary h2{font-weight:600;font-size:var(--huge);line-height:1.07;letter-spacing:-.04em;margin-left:-.05em;white-space:nowrap}
 summary h2::before{content:attr(data-n)}
 .line{color:var(--dim);font-size:16px;line-height:1.3}.line span{display:block;text-wrap:balance}
-details[open] .line,summary:hover .line{color:#fff}
-@media(hover:hover){
- #work:has(summary:hover) summary:not(:hover){opacity:.26}
-}
-@media(hover:hover) and (min-width:1100px){
+details[open] .line,.now .line{color:#fff}
+/* the project being pointed at, or on touch screens the one scrolled to the middle (.now), shows its picture */
+#work:has(.now) summary:not(.now){opacity:.26}
+summary.now::after{content:"";position:absolute;z-index:2;background:var(--p) right center/contain no-repeat;pointer-events:none;animation:show .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes show{from{clip-path:inset(50% 0)}to{clip-path:inset(0)}}
+@media(min-width:1100px){
  #grandmusique,#smokingcamel,#corporatestays{--w:calc(51.2vw - 17em - 68px - 2*var(--pad))}
- details:not([open]) summary[style]:hover::after{content:"";position:absolute;z-index:2;right:calc(17em + 44px + var(--pad));top:50%;width:min(var(--w,100vw),clamp(190px,18vw,360px));height:clamp(240px,24vw,460px);translate:0 -50%;background:var(--p) right center/contain no-repeat;pointer-events:none;animation:show .28s cubic-bezier(.2,.8,.2,1)}
- @keyframes show{from{clip-path:inset(50% 0)}to{clip-path:inset(0)}}
+ summary.now::after{right:calc(17em + 44px + var(--pad));top:50%;width:min(var(--w,100vw),clamp(190px,18vw,360px));height:clamp(240px,24vw,460px);translate:0 -50%}
+}
+@media(max-width:1099px){
+ summary{display:block;padding-block:12px}
+ .line{padding-top:5px;max-width:calc(100% - 38vw)}.line span{display:inline;text-wrap:wrap}.line span:last-child{display:none}details[open] .line{max-width:none}details[open] .line span:last-child{display:block}
+ summary.now::after{right:var(--pad);top:50%;width:30vw;height:min(36vw,300px);translate:0 -50%}
 }
 @supports (interpolate-size:allow-keywords){:root{interpolate-size:allow-keywords}
 details::details-content{block-size:0;overflow:clip;overflow-clip-margin:0;transition:block-size .45s cubic-bezier(.2,.8,.2,1),content-visibility .45s allow-discrete}
@@ -249,8 +254,9 @@ details[open]::details-content{block-size:auto}}
  .say,.panel{grid-template-columns:minmax(0,1fr)}
  .say>p{font-size:clamp(28px,8.6vw,44px);line-height:1.04}.say>div{padding:22px 74px 0 0}
  #work{padding-top:56px}
- summary{display:block;padding-block:9px}summary h2{font-size:clamp(39px,12.4vw,80px);line-height:1}
- .line{padding-top:5px;font-size:15px}.line span:last-child{display:none}details[open] .line span:last-child{display:block}
+ summary{padding-block:9px}summary h2{font-size:clamp(39px,12.4vw,80px);line-height:1}
+ .line{font-size:15px}
+ summary.now::after{top:calc(9px + clamp(39px,12.4vw,80px) + 8px);width:35vw;height:42vw;translate:none;background-position:right top}
  .panel{gap:26px;padding-top:20px}.panel:has(.art>svg) .txt ul{margin-top:-18px}
  .shots img{height:min(62vh,96vw)}.bills img{height:min(56vh,92vw)}.bills.wide img{height:46vw}
  .covers{display:flex;overflow-x:auto;padding-block:16px 12px;scrollbar-width:thin;scrollbar-color:#fff #2a2a2a}.covers li{flex:none;width:70vw}
@@ -341,8 +347,17 @@ let W=innerWidth;addEventListener('resize',()=>{if(innerWidth!==W){W=innerWidth;
 const show=()=>{const d=location.hash&&document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}};
 if(isQuiet())piesssa.open=false;
 addEventListener('hashchange',show);show();
-/* in the quiet version, pointing at a project shows a picture of it */
-document.querySelectorAll('summary').forEach(s=>{const i=s.parentElement.querySelector('img'),src=s.dataset.src?new URL(s.dataset.src,document.baseURI).href:i?.src;if(src)s.addEventListener('pointerenter',()=>{if(isQuiet())s.style.setProperty('--p',`url("${src}")`)})});
+/* in the quiet version, the project you point at shows a picture of it. Without a mouse, or in a narrow window, it is the one scrolled to the middle */
+const rows=[...document.querySelectorAll('summary')],mouse=matchMedia('(hover:hover) and (min-width:1100px)');
+rows.forEach(s=>{const i=s.parentElement.querySelector('img');s.pic=s.dataset.src?new URL(s.dataset.src,document.baseURI).href:i?.src;
+s.addEventListener('pointerenter',()=>{if(mouse.matches)now(s)});s.addEventListener('pointerleave',()=>{if(mouse.matches)now()})});
+const load=s=>{if(s?.pic&&!s.got){s.got=new Image;s.got.src=s.pic}},
+now=s=>{if(!isQuiet()||s?.parentElement.open)s=null;if(s?.classList.contains('now'))return;rows.forEach(r=>r.classList.remove('now'));if(!s?.pic)return;
+s.style.setProperty('--p',`url("${s.pic}")`);s.classList.add('now');const i=rows.indexOf(s);load(rows[i+1]);load(rows[i-1])},
+middle=()=>{if(mouse.matches||!isQuiet())return;const y=innerHeight*.42;if(work.getBoundingClientRect().top<innerHeight*1.5)load(rows[0]);now(rows.find(r=>{const b=r.getBoundingClientRect();return b.top<=y&&b.bottom>y}))};
+let tick=0;const look=()=>{tick||=requestAnimationFrame(()=>{tick=0;middle()})};
+addEventListener('scroll',look,{passive:true});addEventListener('resize',look);mouse.addEventListener('change',()=>now());
+rows.forEach(s=>s.parentElement.addEventListener('toggle',()=>mouse.matches?s.matches(':hover')&&now(s.parentElement.open?null:s):(now(),setTimeout(look,500))));look();
 /* the button turns black over the white footer */
 new IntersectionObserver(e=>document.querySelector('.mode').classList.toggle('flip',e[0].isIntersecting),{rootMargin:'0px 0px -60px'}).observe(document.querySelector('.end'));
 /* less and more */
