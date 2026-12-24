@@ -450,8 +450,9 @@ document.querySelector('.lang').addEventListener('click',e=>{const o=[...documen
 document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>d.classList.toggle('hit',d.open)));
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{document.getElementById(a.hash.slice(1)).open=true}));
 }</script>
-<script>/* visit counter: counts go to Vercel > hcorpo > Analytics. Only runs on hcorpo.me */
-if(location.hostname==='hcorpo.me'){const s=document.createElement('script'),v='https://hcorpo.vercel.app/_vercel/insights/';
-s.async=true;s.src=v+'script.js';s.dataset.viewEndpoint=v+'view';s.dataset.eventEndpoint=v+'event';document.head.append(s)}</script>
+<script>/* visit counter: a hidden page on hcorpo.vercel.app reports the visit. Numbers: Vercel > hcorpo > Analytics */
+if(location.hostname==='hcorpo.me')addEventListener('load',()=>{const f=document.createElement('iframe'),r=document.referrer;
+f.hidden=true;f.tabIndex=-1;f.title='';f.setAttribute('aria-hidden','true');
+f.src='https://hcorpo.vercel.app/count.html#'+new URLSearchParams({p:'/fr/',r:r.startsWith(location.origin)?'':r});document.body.append(f)});</script>
 </body>
 </html>
