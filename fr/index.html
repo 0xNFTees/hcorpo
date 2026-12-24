@@ -125,7 +125,7 @@ details.hit .peel svg,details.hit .art>svg{animation:slap .4s .12s cubic-bezier(
 .built h2,.built h3{font-family:"Gasoek One",Impact,sans-serif;font-weight:400}
 .built h2{color:var(--pale)}.built h2 .giant{line-height:1.12}
 .built h2+p{font-size:clamp(20px,2vw,28px);line-height:1.25;font-weight:700;margin-top:6px;text-wrap:balance}
-.bgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(36px,6vw,100px);align-items:center;margin-top:clamp(24px,3vw,44px)}
+.bgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(36px,6vw,100px);align-items:start;margin-top:clamp(24px,3vw,44px)}
 .built details{background:none;color:#fff;border-top:3px solid var(--pink)}
 .built summary{padding:12px 0 11px}
 .built summary h3{font-size:clamp(25px,2.6vw,40px);line-height:1.15;transition:translate .2s,color .2s}
@@ -155,8 +155,8 @@ details.hit .peel svg,details.hit .art>svg{animation:slap .4s .12s cubic-bezier(
 .exp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:760px){
  .bgrid{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:20px}
- .pile{order:-1;aspect-ratio:1/.92}
- .sheet{left:18%;right:18%;top:4%;aspect-ratio:4/5}
+ .pile{order:-1;aspect-ratio:1/.8}
+ .sheet{left:22.5%;right:22.5%;top:3%;aspect-ratio:4/5}
  .sheet[data-p="1"]{rotate:8deg;translate:16% 0}.sheet[data-p="2"]{rotate:-9deg;translate:-16% 1%}.sheet[data-p="3"]{rotate:15deg;translate:22% 5%}
  .built summary h3{font-size:clamp(20px,6.4vw,40px)}
  .built .line span{display:inline}.built .line{font-size:16px}
@@ -438,6 +438,8 @@ pick=s=>{if(stack[0]!==s){stack=[s,...stack.filter(x=>x!==s)];stack.forEach((x,i
 sites.forEach((d,i)=>{d.addEventListener('toggle',()=>{if(d.open&&!isQuiet()&&stack[0]!==sheets[i])pick(sheets[i])});
 d.firstElementChild.addEventListener('click',e=>{if(d.open&&!isQuiet()){e.preventDefault();leaf(sheets[i])}});
 sheets[i].addEventListener('click',e=>{if(stack[0]!==sheets[i]){e.preventDefault();d.open=true}})});
+/* on a phone, a name picked with the pile out of sight brings the pile back */
+sites.forEach(d=>d.firstElementChild.addEventListener('click',()=>{const p=built.querySelector('.pile');if(!isQuiet()&&!d.open&&innerWidth<=760&&p.getBoundingClientRect().bottom<160)setTimeout(()=>p.scrollIntoView({behavior:still.matches?'instant':'smooth',block:'start'}),60)}));
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&!isQuiet()){o.disconnect();leaf(stack[0])}},{threshold:.7}).observe(built.querySelector('.pile'));
 /* the other language opens at the same project */
 document.querySelector('.lang').addEventListener('click',e=>{const o=[...document.querySelectorAll('details')].find(d=>{const r=d.getBoundingClientRect();return d.open&&r.top<innerHeight/2&&r.bottom>innerHeight/2});if(o)e.currentTarget.hash=o.id});
