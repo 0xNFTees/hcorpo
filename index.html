@@ -120,6 +120,49 @@ details.hit .peel svg,details.hit .art>svg{animation:slap .4s .12s cubic-bezier(
 .txt .go a{padding:10px 0;min-height:44px}
 .txt .go a:hover{text-decoration-thickness:4px}
 
+/* built by: a pile of site stickers, the picked one on top */
+.built{background:var(--red);color:#fff;padding:clamp(30px,3.6vw,56px) var(--pad) clamp(40px,4.6vw,72px);overflow:clip}
+.built h2,.built h3{font-family:"Gasoek One",Impact,sans-serif;font-weight:400}
+.built h2{color:var(--pale)}.built h2 .giant{line-height:1.12}
+.built h2+p{font-size:clamp(20px,2vw,28px);line-height:1.25;font-weight:700;margin-top:6px;text-wrap:balance}
+.bgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(36px,6vw,100px);align-items:center;margin-top:clamp(24px,3vw,44px)}
+.built details{background:none;color:#fff;border-top:3px solid var(--pink)}
+.built summary{padding:12px 0 11px}
+.built summary h3{font-size:clamp(25px,2.6vw,40px);line-height:1.15;transition:translate .2s,color .2s}
+.built summary:hover h3{translate:6px 0}
+.built details[open] summary{cursor:default}.built details[open] h3{color:var(--sun);translate:0}
+.built .line{display:flex;margin-top:2px;font-size:17px}
+.built .shots{display:none}
+.built .panel{display:block;padding:2px 0 22px}
+.built .bare>.big{font-size:clamp(18px,1.45vw,21px);line-height:1.4;font-weight:500;letter-spacing:0;max-width:33em;text-wrap:pretty}
+.built .go{margin-top:14px}
+.built .go a{padding:12px 20px;background:var(--ink);color:#fff;text-decoration:none;font-size:18px}
+.built .go a:hover{background:#fff;color:#000}.built .go a:active{translate:0 2px}
+.pile{position:relative;aspect-ratio:16/10.4}
+.sheet{position:absolute;left:4%;right:4%;top:9%;aspect-ratio:16/9;border:clamp(6px,.75vw,12px) solid #fff;background:#fff;box-shadow:0 2px 14px rgb(0 0 0/.28);transition:rotate .35s cubic-bezier(.2,.9,.3,1),translate .35s cubic-bezier(.2,.9,.3,1)}
+.sheet img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.sheet[data-p="0"]{z-index:4;rotate:-2deg}
+.sheet[data-p="1"]{z-index:3;rotate:4.5deg;translate:3% -5%}
+.sheet[data-p="2"]{z-index:2;rotate:-8deg;translate:-2% 4%}
+.sheet[data-p="3"]{z-index:1;rotate:10deg;translate:1% 5%}
+.sheet[data-p="0"]:hover{rotate:0deg}.sheet:not([data-p="0"]):hover{translate:0 -9%}
+.sheet.slap{animation:slap .4s cubic-bezier(.2,.9,.3,1) backwards}
+/* it leafs through two more pages, then lands back on the first */
+.sheet picture+picture{visibility:hidden}
+.sheet.flick picture:nth-child(2){animation:leaf2 4.4s step-end}.sheet.flick picture:nth-child(3){animation:leaf3 4.4s step-end}
+@keyframes leaf2{0%{visibility:hidden}20%{visibility:visible}58%,to{visibility:hidden}}
+@keyframes leaf3{0%{visibility:hidden}58%{visibility:visible}96%,to{visibility:hidden}}
+.exp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:760px){
+ .bgrid{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:20px}
+ .pile{order:-1;aspect-ratio:1/.92}
+ .sheet{left:18%;right:18%;top:4%;aspect-ratio:4/5}
+ .sheet[data-p="1"]{rotate:8deg;translate:16% 0}.sheet[data-p="2"]{rotate:-9deg;translate:-16% 1%}.sheet[data-p="3"]{rotate:15deg;translate:22% 5%}
+ .built summary h3{font-size:clamp(20px,6.4vw,40px)}
+ .built .line span{display:inline}.built .line{font-size:16px}
+ .built .panel{padding-bottom:18px}
+}
+
 .story{background:var(--ink);color:#fff;padding:clamp(48px,7vw,104px) var(--pad);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(28px,5vw,80px)}
 .story h2,.offer h2{font:400 clamp(46px,7.4vw,116px)/.95 Rakkas,serif}
 .story h2{color:var(--pink)}
@@ -170,7 +213,7 @@ a:hover{text-decoration-thickness:2px}
 ::selection{background:#fff;color:#000}
 :focus-visible{outline:2px solid currentColor;outline-offset:5px}
 .skip{position:absolute;left:var(--pad);top:-80px;z-index:5;background:#fff;color:#000;padding:12px 18px}.skip:focus{top:12px}
-.stk,.peel,.line i,.art:has(>svg),summary h2>*{display:none}
+.stk,.peel,.line i,.art:has(>svg),summary :is(h2,h3)>*{display:none}
 .giant{font:inherit!important}
 
 /* the first screen is one word */
@@ -193,16 +236,16 @@ a:hover{text-decoration-thickness:2px}
 summary,.panel,.covers,.shots+p{padding-inline:var(--pad)}
 summary{position:relative;list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 17em;gap:0 24px;align-items:center;transition:opacity .18s}
 summary::-webkit-details-marker{display:none}
-summary h2{font-weight:600;font-size:var(--huge);line-height:1.07;letter-spacing:-.04em;margin-left:-.05em;white-space:nowrap}
-summary h2::before{content:attr(data-n)}
+summary :is(h2,h3){font-weight:600;font-size:var(--huge);line-height:1.07;letter-spacing:-.04em;margin-left:-.05em;white-space:nowrap}
+summary :is(h2,h3)::before{content:attr(data-n)}
 .line{color:var(--dim);font-size:16px;line-height:1.3}.line span{display:block;text-wrap:balance}
 details[open] .line,.now .line{color:#fff}
 /* the project being pointed at, or on touch screens the one scrolled to the middle (.now), shows its picture */
-#work:has(.now) summary:not(.now){opacity:.26}
+main:has(.now) summary:not(.now){opacity:.26}
 summary.now::after{content:"";position:absolute;z-index:2;background:var(--p) right center/contain no-repeat;pointer-events:none;animation:show .28s cubic-bezier(.2,.8,.2,1)}
 @keyframes show{from{clip-path:inset(50% 0)}to{clip-path:inset(0)}}
 @media(min-width:1100px){
- #grandmusique,#smokingcamel,#corporatestays{--w:calc(51.2vw - 17em - 68px - 2*var(--pad))}
+ #grandmusique,#smokingcamel,#corporatestays,#hakka{--w:calc(51.2vw - 17em - 68px - 2*var(--pad))}
  summary.now::after{right:calc(17em + 44px + var(--pad));top:50%;width:min(var(--w,100vw),clamp(190px,18vw,360px));height:clamp(240px,24vw,460px);translate:0 -50%}
 }
 @media(max-width:1099px){
@@ -234,6 +277,14 @@ details[open]::details-content{block-size:auto}}
 .covers img{display:block;width:100%;height:auto;margin-bottom:12px}
 .bills+.panel,.covers+.panel,.shots+p+.panel{padding-top:44px}
 
+/* built by: the same list as the work, one screen higher */
+.built{padding-top:clamp(70px,13vh,150px)}
+.built h2,.exp{padding:0 var(--pad);font-weight:600;font-size:var(--big);line-height:1.1;letter-spacing:-.03em}
+.built h2+p{padding:6px var(--pad) clamp(20px,3.4vh,40px);color:var(--dim)}
+.exp{padding-bottom:clamp(18px,3vh,36px)}
+.pile{display:none}
+.built .panel{padding-top:44px}
+
 .story,.offer{padding:clamp(120px,22vh,240px) var(--pad) 0}
 .story h2,.offer h2{font-weight:600;font-size:var(--huge);line-height:.98;letter-spacing:-.04em;margin-left:-.05em;text-wrap:balance}
 .story h2+div{margin:clamp(40px,7vh,80px) 0 0 auto;width:calc((100% - var(--pad))/2.35);max-width:34em}
@@ -254,7 +305,7 @@ details[open]::details-content{block-size:auto}}
  .say,.panel{grid-template-columns:minmax(0,1fr)}
  .say>p{font-size:clamp(28px,8.6vw,44px);line-height:1.04}.say>div{padding:22px 74px 0 0}
  #work{padding-top:56px}
- summary{padding-block:9px}summary h2{font-size:clamp(39px,12.4vw,80px);line-height:1}
+ summary{padding-block:9px}summary :is(h2,h3){font-size:clamp(39px,12.4vw,80px);line-height:1}
  .line{font-size:15px}
  summary.now::after{top:calc(9px + clamp(39px,12.4vw,80px) + 8px);width:35vw;height:42vw;translate:none;background-position:right top}
  .panel{gap:26px;padding-top:20px}.panel:has(.art>svg) .txt ul{margin-top:-18px}
@@ -273,7 +324,7 @@ isQuiet=()=>quiet.media==='all',keep=q=>{try{localStorage.mode=q?'less':'more'}c
 if(u.has('less')||u.has('more'))keep(q=u.has('less'));if(q)mode(1)}</script>
 </head>
 <body>
-<a class="skip" href="#work">Skip to the work</a>
+<a class="skip" href="#built">Skip to the work</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="s-cap" viewBox="0 0 200 200"><path fill="#1b3fdb" d="M52 122C44 62 78 32 120 34c42 2 66 40 62 94-40-16-90-18-130-6z"/><path fill="#0f2799" d="M120 34c42 2 66 40 62 94-10-4-18-6-28-8 2-34-8-66-34-86z"/><path fill="#ffc91f" d="M52 122c42-14 86-10 110 0-32 8-72 30-118 40-22 5-36-6-30-18 6-10 20-16 38-22z"/><path fill="none" stroke="#c98f00" stroke-width="2.5" stroke-dasharray="6 4" d="M24 148c30 0 74-26 122-32M20 140c30-2 70-22 112-27"/><path fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4" d="M120 36C92 54 82 84 84 112M120 36c26 20 36 50 34 82"/><circle cx="120" cy="33" r="6" fill="#ffc91f"/><g transform="translate(112 82)" fill="#dc1508" stroke="#fff" stroke-width="3"><path d="M0-25 7-10 23-17 16-1 30 6 14 12 18 27 3 20-8 32-12 16-28 15-18 3-28-10-12-11z"/></g></symbol>
 <symbol id="s-scoot" viewBox="0 0 200 200"><g fill="none" stroke="#000" stroke-width="13"><circle cx="46" cy="146" r="27"/><circle cx="156" cy="146" r="27"/></g><circle cx="46" cy="146" r="10" fill="#ffc91f"/><circle cx="156" cy="146" r="10" fill="#ffc91f"/><path fill="#dc1508" d="M40 128c2-26 22-38 48-36l10 32h26l12-66 18-4 14 72c-22-2-34 8-38 26H74c0-18-14-28-34-24z"/><path fill="#000" d="M34 84c18-6 44-6 58 2l-4 12H40z"/><path fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" d="M146 58l-8-22-20-4M138 36l18-8"/><circle cx="158" cy="60" r="11" fill="#fff" stroke="#000" stroke-width="5"/><path fill="none" stroke="#fff" stroke-width="5" d="M84 134h40"/></symbol>
@@ -297,7 +348,7 @@ if(u.has('less')||u.has('more'))keep(q=u.has('less'));if(q)mode(1)}</script>
 </defs></svg>
 
 <header class="wall">
- <nav aria-label="Main"><a href="#work">Work</a><a href="#story">Story</a><a href="#offer">Work with me</a><a class="insta" href="https://www.instagram.com/hcorpo/" target="_blank" rel="noopener">@hcorpo</a><a class="lang" href="fr/" lang="fr" hreflang="fr" aria-label="Version française">FR</a></nav>
+ <nav aria-label="Main"><a href="#built">Work</a><a href="#story">Story</a><a href="#offer">Work with me</a><a class="insta" href="https://www.instagram.com/hcorpo/" target="_blank" rel="noopener">@hcorpo</a><a class="lang" href="fr/" lang="fr" hreflang="fr" aria-label="Version française">FR</a></nav>
  <div class="stage" id="stage"><span class="name" lang="ar" dir="rtl">حمزة</span><h1><span class="giant fit">HCORPO</span></h1>
 <a class="stk" href="#piesssa" aria-label="Piesssa" title="Piesssa" style="--w:21%;--x:1%;--y:2%;--mx:0%;--my:62px;--r:-12deg"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#s-cap"></use></svg></a>
 <a class="stk" href="#dyad" aria-label="Dyad Cycles" title="Dyad Cycles" style="--w:18%;--x:25%;--y:0%;--mx:54%;--my:112px;--r:7deg"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#s-scoot"></use></svg></a>
@@ -314,7 +365,19 @@ if(u.has('less')||u.has('more'))keep(q=u.has('less'));if(q)mode(1)}</script>
 </header>
 
 <main>
-<div id="work">
+<section class="built" id="built"><h2><span class="giant fit">Built by @hcorpo</span></h2><p>Websites and creative direction. All four are live, so go play with them.</p>
+<div class="bgrid"><div class="names">
+<details name="site" id="chams" open><summary data-src="img/site-chams-1-m.webp"><h3 data-n="Chams"><span>Chams</span></h3><p class="line"><span>Real estate agent</span><span>Casablanca</span></p></summary><ul class="shots"><li><picture><source media="(max-width:760px)" srcset="img/site-chams-1-m.webp" width="720" height="900"><img src="img/site-chams-1.webp" alt="Chams's homepage: his name in white relief on a wall under a yellow sun" width="1200" height="675" loading="lazy" decoding="async"></picture></li><li><picture><source media="(max-width:760px)" srcset="img/site-chams-2-m.webp" width="720" height="900"><img src="img/site-chams-2.webp" alt="A lift with a wrought iron door in a green tiled lobby, with numbered buttons" width="1200" height="675" loading="lazy" decoding="async"></picture></li><li><picture><source media="(max-width:760px)" srcset="img/site-chams-3-m.webp" width="720" height="900"><img src="img/site-chams-3.webp" alt="A row of white Casablanca facades above a timeline" width="1200" height="675" loading="lazy" decoding="async"></picture></li></ul><div class="panel bare"><p class="big">Chams means sun in Arabic. So the sun is yours to drag, and it cuts his name into a white Casablanca wall.</p><div class="txt"><p class="go"><a href="https://chamsbroker.com/en/" target="_blank" rel="noopener">Visit chamsbroker.com</a></p></div></div></details>
+<details name="site" id="loun"><summary data-src="img/site-loun-1-m.webp"><h3 data-n="Young Loun"><span>Young Loun</span></h3><p class="line"><span>Rapper</span><span>Casablanca</span></p></summary><ul class="shots"><li><picture><source media="(max-width:760px)" srcset="img/site-loun-1-m.webp" width="720" height="900"><img src="img/site-loun-1.webp" alt="Young Loun's homepage: a black and white portrait in oval sunglasses, with exposure controls" width="1200" height="675" loading="lazy" decoding="async"></picture></li><li><picture><source media="(max-width:760px)" srcset="img/site-loun-2-m.webp" width="720" height="900"><img src="img/site-loun-2.webp" alt="The page for his album Therapy, behind a blurred portrait" width="1200" height="675" loading="lazy" decoding="async"></picture></li><li><picture><source media="(max-width:760px)" srcset="img/site-loun-3-m.webp" width="720" height="900"><img src="img/site-loun-3.webp" alt="A wall of his record covers" width="1200" height="675" loading="lazy" decoding="async"></picture></li></ul><div class="panel bare"><p class="big">The site works like a camera with a slow shutter. Turn his head, set the exposure and take the picture.</p><div class="txt"><p class="go"><a href="https://youngloun.com/" target="_blank" rel="noopener">Visit youngloun.com</a></p></div></div></details>
+<details name="site" id="lacite"><summary data-src="img/site-lacite-1-m.webp"><h3 data-n="La Cité"><span>Clinique Dentaire La Cité</span></h3><p class="line"><span>Dental clinic</span><span>Downtown Montréal</span></p></summary><ul class="shots"><li><picture><source media="(max-width:760px)" srcset="img/site-lacite-1-m.webp" width="720" height="900"><img src="img/site-lacite-1.webp" alt="The clinic's homepage: the reception desk in blue, with a card to request an appointment" width="1200" height="675" loading="lazy" decoding="async"></picture></li><li><picture><source media="(max-width:760px)" srcset="img/site-lacite-2-m.webp" width="720" height="900"><img src="img/site-lacite-2.webp" alt="The first of four questions in the coverage calculator" width="1200" height="675" loading="lazy" decoding="async"></picture></li><li><picture><source media="(max-width:760px)" srcset="img/site-lacite-3-m.webp" width="720" height="900"><img src="img/site-lacite-3.webp" alt="A treatment room with a wide window over the city" width="1200" height="675" loading="lazy" decoding="async"></picture></li></ul><div class="panel bare"><p class="big">The corporate one, in French and English. Hours, parking and booking come first, and four questions estimate what a patient pays.</p><div class="txt"><p class="go"><a href="https://www.cliniquedentairelacite.com/en/" target="_blank" rel="noopener">Visit cliniquedentairelacite.com</a></p></div></div></details>
+<details name="site" id="hakka"><summary data-src="img/site-hakka-1-m.webp"><h3 data-n="Msaweb Hakka"><span>Msaweb Hakka</span></h3><p class="line"><span>Rapper</span><span>Tetouan</span></p></summary><ul class="shots"><li><picture><source media="(max-width:760px)" srcset="img/site-hakka-1-m.webp" width="720" height="900"><img src="img/site-hakka-1.webp" alt="Msaweb Hakka's homepage: a paper collage of a grinning man and a dog with blue crayon eyes" width="1200" height="675" loading="lazy" decoding="async"></picture></li><li><picture><source media="(max-width:760px)" srcset="img/site-hakka-2-m.webp" width="720" height="900"><img src="img/site-hakka-2.webp" alt="His record covers lined up as books on a shelf" width="1200" height="675" loading="lazy" decoding="async"></picture></li><li><picture><source media="(max-width:760px)" srcset="img/site-hakka-3-m.webp" width="720" height="900"><img src="img/site-hakka-3.webp" alt="A collage table where you make a cover of your own" width="1200" height="675" loading="lazy" decoding="async"></picture></li></ul><div class="panel bare"><p class="big">His album Elite came out under the cover of a school reader, so the whole site is a schoolbook. Press Make him sing, and he does.</p><div class="txt"><p class="go"><a href="https://msawebhakka.com/en/" target="_blank" rel="noopener">Visit msawebhakka.com</a></p></div></div></details>
+</div><div class="pile" aria-hidden="true">
+<a class="sheet" data-p="0" href="https://chamsbroker.com/en/" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:760px)" srcset="img/site-chams-1-m.webp" width="720" height="900"><img src="img/site-chams-1.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></picture></a>
+<a class="sheet" data-p="1" href="https://youngloun.com/" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:760px)" srcset="img/site-loun-1-m.webp" width="720" height="900"><img src="img/site-loun-1.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></picture></a>
+<a class="sheet" data-p="2" href="https://www.cliniquedentairelacite.com/en/" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:760px)" srcset="img/site-lacite-1-m.webp" width="720" height="900"><img src="img/site-lacite-1.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></picture></a>
+<a class="sheet" data-p="3" href="https://msawebhakka.com/en/" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:760px)" srcset="img/site-hakka-1-m.webp" width="720" height="900"><img src="img/site-hakka-1.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></picture></a>
+</div></div></section>
+<div id="work"><h2 class="exp">Experience</h2>
 <details id="piesssa" style="--bg:var(--blue);--fg:#fff;--hi:var(--sun)" open=""><summary data-src="img/piesssa-cap.webp"><h2 data-n="Piesssa"><svg class="logo" style="--ar:2.951" role="img" aria-label="Piesssa"><use href="#l-piesssa"></use></svg></h2><p class="line"><span>Founder of a Moroccan streetwear brand built on nostalgia</span><span>Montréal, now <i aria-hidden="true"></i></span></p></summary><div class="panel"><div class="art " style="--pat:conic-gradient(#ff9f1a 25%,transparent 0 50%,#ff9f1a 0 75%,transparent 0);"><svg viewBox="0 0 200 200" role="img" aria-label="Drawn Piesssa cap"><use href="#s-cap"></use></svg></div><div class="txt"><p>Moroccan nostalgia, embroidered on a cap. Designed by a Moroccan, worn by everyone.</p><h3>What I did</h3><ul><li>Founded the brand, set its look and direct every design</li><li>Took the drawings from sketch to 3D embroidery, caps and a six-sticker pack</li><li>Release caps in drops, like Butagaz, Casablanca and Speciale</li><li>Built the online store and handle sales and partners</li></ul><p class="go"><a href="https://piesssa.com" target="_blank" rel="noopener">See the shop at piesssa.com</a></p></div></div></details>
 <details id="zamalek" style="--bg:var(--pink);--fg:#000;--hi:var(--red)"><summary><h2 data-n="Zamalek"><svg class="logo" style="--ar:5.428" role="img" aria-label="Zamalek"><use href="#l-zamalek"></use></svg></h2><p class="line"><span>Sponsorships, events and introductions for Montréal's hibiscus drink</span><span>Montréal, now <i aria-hidden="true"></i></span></p></summary><div class="panel"><div class="art full"><img src="img/zamalek.webp" alt="Two hands holding four cans of Zamalek: two cola, one sparkling hibiscus and one iced tea" width="906" height="906" loading="lazy" decoding="async"></div><div class="txt"><p>Zamalek makes hibiscus drinks in Montréal, inspired by Egyptian karkadeh. I get the cans into the right hands.</p><h3>What I do</h3><ul><li>Get them seen by sponsoring events, like Pica Magazine's at UQAM</li><li>Bring them to pop-ups, like Punkandyo's</li><li>Introduce them to small coffee shops and grocery stores</li></ul><p class="go"><a href="https://www.zamalek.ca" target="_blank" rel="noopener">See the drinks at zamalek.ca</a></p></div></div></details>
 <details id="norfafrica" style="--bg:var(--green);--fg:#fff;--hi:var(--pink)"><summary><h2 data-n="@norfafrica"><span class="giant fit" style="font-family: &quot;Climate Crisis&quot;, Impact, sans-serif;">@norfafrica</span></h2><p class="line"><span>Design, merch, content and marketing for the North African culture page</span><span>2021 to 2024 <i aria-hidden="true"></i></span></p></summary><div class="panel"><div class="art full" style="--pat:radial-gradient(#dc1508 26%,transparent 27%);"><img src="img/norftape.webp" alt="Norf Tape mixtape cover: a cartoon Moroccan neighbourhood with a pickup, mopeds and a minaret" width="1100" height="1100" loading="lazy" decoding="async"></div><div class="txt"><p>I designed the Atlas Lions T-shirt while Morocco was making history at the 2022 World Cup. It sold 400 units.</p><h3>What I did</h3><ul><li>Came up with the whole idea for the intro of The Norf Tape, the 16-track mixtape made with <a href="#grandmusique">Grand Musique</a> and covered by OkayAfrica and CairoScene</li><li>Brought in artists for the mixtape, such as Loun, who performs that intro</li><li>Worked on content and marketing strategy</li><li>Sourced the merch, ran its distribution and fulfilled every shipment with Waltex in Belgium</li></ul><p class="go"><a href="https://open.spotify.com/track/0HIa8TixRXR7ovDvwYdoo7" target="_blank" rel="noopener">Hear the intro</a><a href="https://www.instagram.com/p/ClzL_HlSP1o/" target="_blank" rel="noopener">See the T-shirt post</a><a href="https://www.okayafrica.com/norfafrica-shares-the-sounds-of-a-region-on-the-rise/303713" target="_blank" rel="noopener">OkayAfrica on the mixtape</a><a href="https://cairoscene.com/Noise/Norfafrica-s-Mixtape-Spotlights-Overlooked-Rappers-in-North-Africa" target="_blank" rel="noopener">CairoScene on the mixtape</a></p></div></div></details>
@@ -345,7 +408,7 @@ const fit=()=>document.querySelectorAll('.fit').forEach(e=>{const s=getComputedS
 fit();document.fonts?.ready.then(fit);document.fonts?.addEventListener?.('loadingdone',fit);
 let W=innerWidth;addEventListener('resize',()=>{if(innerWidth!==W){W=innerWidth;fit()}});
 const show=()=>{const d=location.hash&&document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}};
-if(isQuiet())piesssa.open=false;
+if(isQuiet())piesssa.open=chams.open=false;
 addEventListener('hashchange',show);show();
 /* in the quiet version, the project you point at shows a picture of it. Without a mouse, or in a narrow window, it is the one scrolled to the middle */
 const rows=[...document.querySelectorAll('summary')],mouse=matchMedia('(hover:hover) and (min-width:1100px)');
@@ -354,7 +417,7 @@ s.addEventListener('pointerenter',()=>{if(mouse.matches)now(s)});s.addEventListe
 const load=s=>{if(s?.pic&&!s.got){s.got=new Image;s.got.src=s.pic}},
 now=s=>{if(!isQuiet()||s?.parentElement.open)s=null;if(s?.classList.contains('now'))return;rows.forEach(r=>r.classList.remove('now'));if(!s?.pic)return;
 s.style.setProperty('--p',`url("${s.pic}")`);s.classList.add('now');const i=rows.indexOf(s);load(rows[i+1]);load(rows[i-1])},
-middle=()=>{if(mouse.matches||!isQuiet())return;const y=innerHeight*.42;if(work.getBoundingClientRect().top<innerHeight*1.5)load(rows[0]);now(rows.find(r=>{const b=r.getBoundingClientRect();return b.top<=y&&b.bottom>y}))};
+middle=()=>{if(mouse.matches||!isQuiet())return;const y=innerHeight*.42;if(built.getBoundingClientRect().top<innerHeight*1.5)load(rows[0]);now(rows.find(r=>{const b=r.getBoundingClientRect();return b.top<=y&&b.bottom>y}))};
 let tick=0;const look=()=>{tick||=requestAnimationFrame(()=>{tick=0;middle()})};
 addEventListener('scroll',look,{passive:true});addEventListener('resize',look);mouse.addEventListener('change',()=>now());
 rows.forEach(s=>s.parentElement.addEventListener('toggle',()=>mouse.matches?s.matches(':hover')&&now(s.parentElement.open?null:s):(now(),setTimeout(look,500))));look();
@@ -364,8 +427,18 @@ new IntersectionObserver(e=>document.querySelector('.mode').classList.toggle('fl
 const root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)');let busy=0;
 document.querySelector('.mode').addEventListener('click',async()=>{if(busy)return;busy=1;const q=!isQuiet();
 if(q&&!still.matches&&scrollY<innerHeight*.6){root.classList.add('falling');await new Promise(r=>setTimeout(r,900))}
-const swap=()=>{mode(q);keep(q);root.classList.remove('falling');document.querySelectorAll('details').forEach(d=>d.open=!q&&d.id==='piesssa');scrollTo({top:0,behavior:'instant'});if(!q){fit();if(!still.matches){root.classList.add('landing');setTimeout(()=>root.classList.remove('landing'),1400)}}};
+const swap=()=>{mode(q);keep(q);root.classList.remove('falling');document.querySelectorAll('details').forEach(d=>d.open=!q&&(d.id==='piesssa'||d.id==='chams'));scrollTo({top:0,behavior:'instant'});if(!q){fit();if(!still.matches){root.classList.add('landing');setTimeout(()=>root.classList.remove('landing'),1400)}}};
 if(document.startViewTransition&&!still.matches)await document.startViewTransition(swap).finished.catch(()=>{});else swap();busy=0});
+/* the pile: picking a name slaps that site on top and leafs through it once */
+const sites=[...built.querySelectorAll('details')],sheets=[...built.querySelectorAll('.sheet')];let stack=[...sheets];
+const leaf=async s=>{s.classList.remove('flick');if(still.matches)return;
+if(!s.children[1])for(const n of [2,3]){const p=s.firstElementChild.cloneNode(true);p.querySelectorAll('source,img').forEach(e=>['src','srcset'].forEach(a=>e.hasAttribute(a)&&e.setAttribute(a,e.getAttribute(a).replace(/-1(-m)?\.webp$/,`-${n}$1.webp`))));p.lastElementChild.loading='eager';s.append(p)}
+await Promise.all([...s.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));if(stack[0]===s&&!isQuiet()){void s.offsetWidth;s.classList.add('flick')}},
+pick=s=>{if(stack[0]!==s){stack=[s,...stack.filter(x=>x!==s)];stack.forEach((x,i)=>x.dataset.p=i);sheets.forEach(x=>x.classList.remove('slap','flick'));void s.offsetWidth;s.classList.add('slap')}leaf(s)};
+sites.forEach((d,i)=>{d.addEventListener('toggle',()=>{if(d.open&&!isQuiet()&&stack[0]!==sheets[i])pick(sheets[i])});
+d.firstElementChild.addEventListener('click',e=>{if(d.open&&!isQuiet()){e.preventDefault();leaf(sheets[i])}});
+sheets[i].addEventListener('click',e=>{if(stack[0]!==sheets[i]){e.preventDefault();d.open=true}})});
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&!isQuiet()){o.disconnect();leaf(stack[0])}},{threshold:.7}).observe(built.querySelector('.pile'));
 /* the other language opens at the same project */
 document.querySelector('.lang').addEventListener('click',e=>{const o=[...document.querySelectorAll('details')].find(d=>{const r=d.getBoundingClientRect();return d.open&&r.top<innerHeight/2&&r.bottom>innerHeight/2});if(o)e.currentTarget.hash=o.id});
 document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>d.classList.toggle('hit',d.open)));
